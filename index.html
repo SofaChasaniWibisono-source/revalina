@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Untuk Kamu, Sayang 💖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Poppins:wght@300;400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#2c3e50;
+  --sakura:#FFB7C5;
+  --sakura-deep:#ff8fab;
+  --sakura-soft:#ffe3ea;
+  --bg:#F0F8FF;
+  --gold:#f5a623;
+  --blush:#ff7aa2;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:var(--navy);
+  overflow-x:hidden;
+  min-height:100vh;
+}
+body.locked{overflow:hidden}
+.font-anime{font-family:'Mochiy Pop One','Poppins',sans-serif}
+.font-hand{font-family:'Caveat','Poppins',cursive}
+
+h2.section-title{
+  font-family:'Mochiy Pop One',sans-serif;
+  font-size:clamp(1.8rem,5.5vw,3.2rem);
+  text-align:center;
+  margin-bottom:.4em;
+  color:var(--navy);
+  letter-spacing:.5px;
+  position:relative;
+}
+h2.section-title .hl{color:var(--sakura-deep)}
+.section-sub{text-align:center;color:#6b7d92;margin-bottom:3rem}
+
+/* ===== falling petals ===== */
+#petal-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
+
+/* ===== stages ===== */
+.stage{
+  position:fixed;inset:0;width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;flex-direction:column;
+  padding:24px;z-index:60;
+  transition:opacity .8s ease,visibility .8s ease,transform .8s ease;
+}
+.stage.hidden{opacity:0;visibility:hidden;transform:scale(1.06);pointer-events:none}
+
+/* ---------- STAGE 1 : loader ---------- */
+#stage-loader{background:radial-gradient(1200px 600px at 20% -10%,var(--sakura-soft),transparent),radial-gradient(900px 500px at 100% 110%,var(--sakura),transparent),var(--bg)}
+.loader-greeting{font-size:clamp(.95rem,3vw,1.15rem);color:#7085a0;margin-bottom:34px;letter-spacing:1px}
+.golden-btn{
+  font-family:'Mochiy Pop One',sans-serif;
+  font-size:clamp(1.3rem,5vw,2rem);
+  padding:18px 46px;border-radius:60px;border:2px solid #fff;
+  cursor:pointer;color:#fff;letter-spacing:2px;text-transform:uppercase;
+  background:linear-gradient(160deg,#ff9db8,#ff7aa2,#ff5e93);
+  box-shadow:0 8px 24px rgba(255,90,147,.45),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -3px 6px rgba(199,53,111,.35);
+  text-shadow:0 2px 4px rgba(150,20,70,.35);
+  animation:btnGlow 2.2s ease-in-out infinite;
+  transition:transform .2s ease;
+  min-width:min(80vw,360px);
+}
+.golden-btn:active{transform:scale(.94)}
+@keyframes btnGlow{0%,100%{box-shadow:0 8px 24px rgba(255,90,147,.45),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -3px 6px rgba(199,53,111,.35)}50%{box-shadow:0 10px 34px rgba(255,90,147,.7),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -3px 6px rgba(199,53,111,.35)}}
+.loader-hint{margin-top:22px;font-size:.85rem;color:#8aa0b6;display:flex;align-items:center;gap:8px;justify-content:center}
+
+/* ---------- STAGE 2 : PIN ---------- */
+#stage-pin{background:radial-gradient(1000px 700px at 50% -10%,var(--sakura-soft),transparent),var(--bg)}
+.pin-box{background:#fff;border-radius:28px;padding:clamp(26px,6vw,46px);max-width:520px;width:100%;box-shadow:0 20px 50px rgba(44,62,80,.12);border:1px solid var(--sakura)}
+.pin-title{font-size:clamp(1.05rem,3.6vw,1.35rem);color:var(--navy);font-weight:600}
+.pin-question{font-family:'Mochiy Pop One',sans-serif;font-size:clamp(1rem,4.5vw,1.45rem);color:var(--blush);margin:14px 0 26px}
+.pin-dots{display:flex;gap:10px;justify-content:center;margin-bottom:20px;flex-wrap:wrap}
+.pin-dot{
+  width:46px;height:54px;border-radius:12px;border:2px solid var(--sakura);
+  background:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;font-weight:700;color:var(--blush);
+  transition:all .15s ease;
+}
+@media(max-width:400px){.pin-dot{width:38px;height:46px;font-size:1.3rem}}
+.pin-dot.filled{background:var(--sakura);border-color:var(--sakura-deep);color:#fff;transform:translateY(-3px)}
+.pin-dot.active{border-color:var(--blush);box-shadow:0 0 0 4px rgba(255,122,162,.2);animation:blink 1s infinite}
+@keyframes blink{50%{box-shadow:0 0 0 4px rgba(255,122,162,.45)}}
+.pin-msg{min-height:28px;font-size:clamp(.95rem,3vw,1.05rem);font-weight:600;color:var(--blush)}
+.pin-msg.error{color:#e74c3c;animation:shake .5s ease}
+.pin-msg.ok{color:#2ecc71}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.pin-clear{margin-top:14px;background:none;border:1px solid var(--sakura);color:var(--blush);padding:8px 22px;border-radius:30px;font-family:'Poppins',sans-serif;font-weight:600;cursor:pointer;font-size:.9rem}
+.pin-clear:active{background:var(--sakura-soft)}
+.pin-hint{margin-top:16px;font-size:.8rem;color:#94a7bb}
+#pin-input{position:fixed;left:-9999px;top:-9999px;opacity:0;pointer-events:none}
+
+/* ---------- STAGE 3 : MAIN ---------- */
+#stage-main{position:relative;z-index:10;visibility:hidden;opacity:0;transition:opacity .7s ease}
+#stage-main.show{visibility:visible;opacity:1}
+#confetti-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none}
+#float-icons{position:fixed;inset:0;z-index:21;pointer-events:none;overflow:hidden}
+.float-ico{position:absolute;bottom:-70px;animation:rise linear forwards}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+
+/* hero */
+.hero{
+  position:relative;min-height:100dvh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:40px 20px 90px;overflow:hidden;
+  background:radial-gradient(1200px 800px at 50% -20%,var(--sakura-soft),transparent),linear-gradient(180deg,#fff,var(--bg));
+}
+.balloons{position:absolute;top:0;left:0;width:100%;display:flex;justify-content:space-around;font-size:clamp(1.6rem,5vw,2.4rem);pointer-events:none}
+.balloons span{animation:sway 4s ease-in-out infinite;margin-top:-6px}
+.balloons span:nth-child(2n){animation-delay:1.2s}
+.balloons span:nth-child(3n){animation-delay:2.3s}
+@keyframes sway{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(14px) rotate(8deg)}}
+.hero-name{
+  font-family:'Mochiy Pop One',sans-serif;
+  font-size:clamp(2.4rem,11vw,5.5rem);
+  color:var(--sakura-deep);letter-spacing:-3px;text-transform:uppercase;
+  line-height:1.05;text-shadow:0 0 12px rgba(255,255,255,.9),0 6px 22px rgba(255,120,160,.35);
+  animation:spin2d 2.4s ease-out infinite;margin-top:16px;
+}
+@keyframes spin2d{0%,100%{transform:rotateZ(0)}25%{transform:rotateZ(2.4deg)}50%{transform:rotateZ(0)}75%{transform:rotateZ(-2.4deg)}}
+.hero-banner{width:min(88vw,560px);margin-top:6px;opacity:.9}
+.hero-cake{width:min(44vw,260px);margin:26px 0 8px;filter:drop-shadow(0 18px 22px rgba(255,120,160,.4));animation:cakeBob 3.2s ease-in-out infinite}
+@keyframes cakeBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-16px) rotate(3deg)}}
+.type-wrap{min-height:3.4em;font-family:'Mochiy Pop One',sans-serif;font-size:clamp(1rem,4.6vw,1.7rem);color:var(--blush);margin-top:14px}
+.type-wrap .typed-cursor{opacity:1;animation:curBlink .8s infinite;color:var(--blush)}
+@keyframes curBlink{50%{opacity:0}}
+.hero-meta{margin-top:22px;display:flex;align-items:center;gap:12px;font-size:clamp(.9rem,3.4vw,1.05rem);color:#7085a0}
+#age-counter{background:#fff;border:1px solid var(--sakura);padding:10px 20px;border-radius:40px;font-weight:600;box-shadow:0 6px 16px rgba(255,138,171,.25)}
+.music-btn{
+  background:#fff;border:2px solid var(--sakura);color:var(--blush);
+  width:52px;height:52px;border-radius:50%;font-size:1.4rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 16px rgba(255,138,171,.3);transition:transform .2s;position:relative;z-index:25;
+}
+.music-btn:active{transform:scale(.9)}
+.scroll-hint{margin-top:26px;font-size:.85rem;color:#8aa0b6;animation:sway 2.6s ease-in-out infinite}
+
+/* sections */
+main{max-width:1100px;margin:0 auto;padding:10px 20px 60px}
+section.story-sec{margin:70px auto;max-width:860px}
+.letter-card{
+  background:#fff;border-radius:20px;padding:clamp(22px,5vw,44px);
+  box-shadow:0 18px 44px rgba(44,62,80,.1);border-left:6px solid var(--sakura);
+  position:relative;
+}
+.letter-card::before{content:"💌";position:absolute;top:-18px;left:24px;font-size:2.2rem}
+.letter-card p{line-height:1.9;margin-bottom:16px;font-size:clamp(.98rem,3vw,1.08rem);color:#3d5166}
+.letter-card .hand{font-family:'Caveat',cursive;font-size:1.15em;color:var(--blush)}
+.letter-sign{margin-top:22px;text-align:right;font-weight:600;color:var(--blush)}
+
+/* timeline */
+.tl-item{display:flex;flex-direction:column;align-items:center;gap:18px;margin-bottom:56px;position:relative}
+.tl-item:nth-last-child(1){margin-bottom:0}
+@media(min-width:768px){
+  .tl-item{flex-direction:row;gap:40px}
+  .tl-item.rev{flex-direction:row-reverse}
+}
+.tl-item .tl-media{width:100%}
+@media(min-width:768px){.tl-item .tl-media{width:52%}}
+.tl-img-wrap{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;box-shadow:0 14px 30px rgba(44,62,80,.16);border:4px solid #fff;background:var(--sakura-soft)}
+.tl-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-picture{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:3rem;gap:8px;text-align:center;padding:14px}
+.ph-picture small{font-family:'Poppins',sans-serif;font-size:.85rem;color:#b97f90;font-weight:600}
+.tl-text{width:100%}
+@media(min-width:768px){.tl-text{width:48%;text-align:left}.tl-item.rev .tl-text{text-align:right}}
+.tl-text h3{font-family:'Mochiy Pop One',sans-serif;font-size:clamp(1.2rem,4.4vw,1.6rem);color:var(--sakura-deep);margin-bottom:8px}
+.tl-text p{font-size:clamp(.95rem,3vw,1.05rem);color:#50657c;line-height:1.7}
+
+/* hall of fame */
+.scroll-area{position:relative}
+.scroll-btn{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:15;
+  background:rgba(255,255,255,.9);border:none;border-radius:50%;width:46px;height:46px;
+  cursor:pointer;font-size:1.4rem;color:var(--blush);box-shadow:0 6px 16px rgba(44,62,80,.18);
+  display:none;
+}
+@media(min-width:768px){.scroll-btn{display:block}}
+.scroll-btn.left{left:-16px}
+.scroll-btn.right{right:-16px}
+.hof-scroller{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 4px 22px;scrollbar-width:none;-ms-overflow-style:none}
+.hof-scroller::-webkit-scrollbar{display:none}
+.hof-card{flex:0 0 78%;scroll-snap-align:center;background:#fff;border-radius:18px;padding:14px;box-shadow:0 14px 30px rgba(44,62,80,.1);text-align:center}
+@media(min-width:640px){.hof-card{flex-basis:46%}}
+@media(min-width:1024px){.hof-card{flex-basis:31%}}
+.hof-card .tl-img-wrap{aspect-ratio:1/1;margin-bottom:14px}
+.hof-card h3{font-family:'Mochiy Pop One',sans-serif;color:var(--sakura-deep);font-size:1.1rem;margin-bottom:6px}
+.hof-card p{font-size:.9rem;color:#6b7d92}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* finale */
+.finale{background:var(--navy);border-radius:24px;color:#fff;text-align:center;padding:clamp(34px,7vw,64px) 22px;margin:70px auto 0;max-width:860px;position:relative;overflow:hidden}
+.finale::before{content:"🎂";position:absolute;font-size:5rem;opacity:.15;top:14px;left:50%;transform:translateX(-50%)}
+.finale h2{font-family:'Mochiy Pop One',sans-serif;font-size:clamp(1.5rem,5.6vw,2.4rem);color:var(--sakura);line-height:1.4}
+.finale p{margin-top:12px;color:#cbd8ea}
+footer{background:var(--navy);color:#fff;text-align:center;padding:26px 16px;font-size:.9rem}
+footer p{opacity:.85;line-height:1.8}
+
+/* floating audio on small screens is hidden in hero; keep stable */
+.audio-clip{display:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body class="locked">
+
+<canvas id="petal-canvas"></canvas>
+
+<!-- ============ STAGE 1 : LOADER ============ -->
+<div id="stage-loader" class="stage">
+  <div class="loader-greeting" style="margin-top:40px">ada sesuatu yang aku siapin buat kamu&hellip; 🎁</div>
+  <button id="btn-mulai" class="golden-btn">pencet sayang 💖</button>
+  <div class="loader-hint">⬆ klik dulu tombolnya yaa &hellip;</div>
+</div>
+
+<!-- ============ STAGE 2 : PIN ============ -->
+<div id="stage-pin" class="stage hidden">
+  <div class="pin-box">
+    <div class="pin-title">sebelum masuk, aku mau tanya 🤭</div>
+    <div class="pin-question">kapan kamu lahir ke dunia, sayang? 🌸</div>
+    <div class="pin-dots" id="pin-dots"></div>
+    <div class="pin-msg" id="pin-msg"></div>
+    <button class="pin-clear" id="btn-clear">hapus</button>
+  </div>
+  <div class="loader-hint">8 angka, tanpa tanda baca &bull; tanggal lahir kamu💕</div>
+  <input id="pin-input" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-hidden="true">
+</div>
+
+<!-- ============ STAGE 3 : MAIN (happy-birthday + TestingBirthday) ============ -->
+<div id="stage-main">
+  <canvas id="confetti-canvas"></canvas>
+  <div id="float-icons"></div>
+
+  <!-- HERO ala happy-birthday -->
+  <header class="hero">
+    <div class="balloons">
+      <span>🎈</span><span>🎈</span><span>🎈</span><span>🎈</span><span>🎈</span><span>🎈</span>
+    </div>
+    <img class="hero-banner" src="banner.png" alt="banner" onerror="this.style.display='none'">
+    <div id="hero-name" class="hero-name">Sayang</div>
+    <img class="hero-cake" src="cake.svg" alt="kue ultah">
+    <div class="type-wrap"><span id="typed"></span><span class="typed-cursor">|</span></div>
+    <div class="hero-meta">
+      <div id="age-counter">0 tahun &hellip;</div>
+      <button id="music-btn" class="music-btn" title="play/pause musik">🔇</button>
+    </div>
+    <div class="scroll-hint">ke bawah terus yaa, aku siapin banyak hal ↓</div>
+  </header>
+
+  <main>
+    <!-- A Special Message For You -->
+    <section class="story-sec" data-reveal>
+      <h2 class="section-title">A Special Message <span class="hl">For You</span></h2>
+      <p class="section-sub"><span class="font-hand" style="font-size:1.6em">Surat kecil buat kamu</span></p>
+      <div class="letter-card reveal">
+        <p>Hey <span class="hand" id="msg-name">Sayang</span>,</p>
+        <p>Selamat ulang tahun, <span class="hand" id="msg-name2">Sayang</span>! 🎉 Semoga di umur yang sekarang ini semua impian kamu makin dekat untuk jadi kenyataan. Kamu adalah orang paling berharga yang pernah ada di hidupku.</p>
+        <p>Makasih udah selalu jadi alasan di balik senyum-ku, dan makasih udah hadir mewarnai hari-hari yang tadinya biasa-biasa aja. Kamu itu emas yang paling berkilau, dan aku bersyukur banget bisa kenal kamu. 💛</p>
+        <p class="letter-sign">Terus jadi orang baik yang selalu jaga diri kamu yaa &mdash; <span class="font-hand" style="font-size:1.25em">dari aku yang sayang kamu</span> 🥰</p>
+      </div>
+    </section>
+
+    <!-- Your Story Arc -->
+    <section class="story-sec" data-reveal>
+      <h2 class="section-title">Your <span class="hl">Story Arc</span></h2>
+      <p class="section-sub">perjalanan kita, part demi part</p>
+
+      <div class="tl-item reveal">
+        <div class="tl-media">
+          <div class="tl-img-wrap">
+            <img alt="Pertemuan pertama" src="image/1.jpeg" onerror="imgFallback(this)">
+          </div>
+        </div>
+        <div class="tl-text">
+          <h3>Pertemuan Pertama</h3>
+          <p>Semua berawal dari sini&hellip; di sinilah cerita kita mulai ditulis. Dulu awal kita bertemu ndut, Bjirrr blondeeeee pasti ngepunk HAHAHAHAHAH<code style="background:var(--sakura-soft);color:var(--blush);padding:2px 6px;border-radius:6px"></code></p>
+        </div>
+      </div>
+
+      <div class="tl-item rev reveal">
+        <div class="tl-media">
+          <div class="tl-img-wrap">
+            <img alt="Part 2" src="image/2.jpeg" onerror="imgFallback(this)">
+          </div>
+        </div>
+        <div class="tl-text">
+          <h3>Part 2</h3>
+          <p>Waktu kita makin banyak bareng-bareng, cerita lucu mulai bermunculan. dan di momen ini aku mulai memperhatikan kamu dan aku mulai jatuh cinta BJIRRR LAHHH  <code style="background:var(--sakura-soft);color:var(--blush);padding:2px 6px;border-radius:6px"></code></p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-media">
+          <div class="tl-img-wrap">
+            <img alt="Part 3" src="image/3.jpeg" onerror="imgFallback(this)">
+          </div>
+        </div>
+        <div class="tl-text">
+          <h3>Part 3</h3>
+          <p>Momen bahagia, garing, dan gabut bersama dan kamu udah gak ada image lagi yeee tapi itu yang buat aku makin tergila gila mak kamu hehehehe  <code style="background:var(--sakura-soft);color:var(--blush);padding:2px 6px;border-radius:6px"></code></p>
+        </div>
+      </div>
+
+      <div class="tl-item rev reveal">
+        <div class="tl-media">
+          <div class="tl-img-wrap">
+            <img alt="Part 4" src="image/4.jpeg" onerror="imgFallback(this)">
+          </div>
+        </div>
+        <div class="tl-text">
+          <h3>Part 4</h3>
+          <p>Dan masih banyak part yang belum ditulis&hellip; semoga kita terus ketemu di part-part berikutnya, ya.<code style="background:var(--sakura-soft);color:var(--blush);padding:2px 6px;border-radius:6px"></code></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hall of Fame -->
+    <section class="story-sec" data-reveal>
+      <h2 class="section-title">Hall <span class="hl">of Fame</span></h2>
+      <div class="scroll-area">
+        <button class="scroll-btn left" id="hof-left">‹</button>
+        <button class="scroll-btn right" id="hof-right">›</button>
+        <div class="hof-scroller" id="hof-scroller">
+          <div class="hof-card">
+            <div class="tl-img-wrap">
+              <img alt="Photo 1" src="image/5.jpeg" onerror="imgFallback(this)">
+            </div>
+          </div>
+          <div class="hof-card">
+            <div class="tl-img-wrap">
+              <img alt="Photo 2" src="image/6.jpeg" onerror="imgFallback(this)">
+            </div>
+          </div>
+          <div class="hof-card">
+            <div class="tl-img-wrap">
+              <img alt="Photo 3" src="image/7.jpeg" onerror="imgFallback(this)">
+            </div>
+          </div>
+          <div class="hof-card">
+            <div class="tl-img-wrap">
+              <img alt="Photo 4" src="image/8.jpeg" onerror="imgFallback(this)">
+            </div>
+          </div>
+          <div class="hof-card">
+            <div class="tl-img-wrap">
+              <img alt="Photo 5" src="image/9.jpeg" onerror="imgFallback(this)">
+            </div>
+          </div>
+          <div class="hof-card">
+            <div class="tl-img-wrap">
+              <img alt="Photo 6" src="image/10.jpeg" onerror="imgFallback(this)">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="finale reveal">
+      <h2>Happy Birthday, <span id="finale-name">Sayang</span></h2>
+      <p style="opacity:.6">aku sayang kamu, selalu &hellip; 💕</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>Enjoy your day to the fullest.</p>
+    <p style="opacity:.7">dibuat dengan penuh sayang buat kamu &hearts;</p>
+  </footer>
+</div>
+
+<audio id="song" class="audio-clip" loop muted playsinline>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* =================== CONFIG =================== */
+var NAME = 'REVA';           // nama si dia, bisa diganti
+var PIN = '16082005';            // 16-08-2005 -> 8 angka
+
+function applyName(){
+  var s = NAME.toLowerCase().replace(/^./, function(c){return c.toUpperCase();});
+  var s2 = NAME.split(' ')[0];
+  var ids = ['hero-name','finale-name'];
+  ids.forEach(function(id){var el=document.getElementById(id); if(el) el.textContent=s;});
+  var n1=document.getElementById('msg-name'); if(n1) n1.textContent=s2;
+  var n2=document.getElementById('msg-name2'); if(n2) n2.textContent=s2;
+  document.title = 'Untuk ' + s + ' \u{1F496}';
+}
+
+/* =================== PETALS (sakura) =================== */
+(function(){
+  var c=document.getElementById('petal-canvas'), ctx=c.getContext('2d');
+  var petals=[], W, H;
+  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
+  addEventListener('resize',resize);resize();
+  for(var i=0;i<40;i++) petals.push(newPetal(true));
+  function newPetal(any){return{x:Math.random()*W,y:any?Math.random()*H:-20,w:16+Math.random()*14,h:12+Math.random()*9,o:.35+Math.random()*.55,fl:Math.random(),xs:1+Math.random()*1.6,ys:.8+Math.random()*1.1,fs:Math.random()*.03};}
+  function draw(p){
+    ctx.globalAlpha=p.o;
+    ctx.beginPath();
+    ctx.moveTo(p.x,p.y);
+    ctx.bezierCurveTo(p.x+p.w/2,p.y-p.h/2,p.x+p.w,p.y,p.x+p.w/2,p.y+p.h/2);
+    ctx.bezierCurveTo(p.x,p.y+p.h,p.x-p.w/2,p.y,p.x,p.y);
+    ctx.closePath();ctx.fillStyle='#FFB7C5';ctx.fill();
+  }
+  (function anim(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<petals.length;i++){
+      var p=petals[i];p.x+=p.xs;p.y+=p.ys;p.fl+=p.fs;
+      if(p.y>H||p.x>W){petals[i]=newPetal(false);}
+      draw(p);
+    }
+    requestAnimationFrame(anim);
+  })();
+})();
+
+/* =================== FLOATING ICONS =================== */
+var ICONS=['🎈','🎂','💖','✨','🎁','🌺','⭐'];
+(function(){
+  var box=document.getElementById('float-icons');
+  var active=0;
+  window.floatIconOn=true;
+  function spawn(){
+    if(!window.floatIconOn||document.getElementById('stage-main').classList.contains('show')===false){return;}
+    var s=document.createElement('span');
+    s.className='float-ico';
+    s.textContent=ICONS[Math.floor(Math.random()*ICONS.length)];
+    s.style.left=(Math.random()*95)+'vw';
+    s.style.fontSize=(18+Math.random()*26)+'px';
+    s.style.opacity=.55+Math.random()*.45;
+    s.style.animationDuration=(7+Math.random()*6)+'s';
+    box.appendChild(s);
+    setTimeout(function(){try{s.remove()}catch(e){}},14000);
+  }
+  setInterval(spawn,900);
+  spawn();
+})();
+
+/* =================== STAGE FLOW =================== */
+var loader=document.getElementById('stage-loader');
+var pin=document.getElementById('stage-pin');
+var main=document.getElementById('stage-main');
+var song=document.getElementById('song');
+
+document.getElementById('btn-mulai').addEventListener('click',function(){
+  loader.classList.add('hidden');
+  pin.classList.remove('hidden');
+  pinInput.focus();
+});
+
+/* --- PIN logic --- */
+var PIN_LEN=8;
+var dotsBox=document.getElementById('pin-dots');
+var msgEl=document.getElementById('pin-msg');
+var pinInput=document.getElementById('pin-input');
+var dots=[];
+for(var i=0;i<PIN_LEN;i++){
+  var d=document.createElement('div');
+  d.className='pin-dot';
+  dotsBox.appendChild(d);
+  d.addEventListener('click',function(){pinInput.focus();});
+  dots.push(d);
+}
+dots[0].classList.add('active');
+
+function paint(){
+  var v=pinInput.value;
+  for(var i=0;i<PIN_LEN;i++){
+    dots[i].classList.toggle('filled', i<v.length);
+    dots[i].classList.toggle('active', i===v.length);
+    dots[i].textContent = i<v.length ? '•' : '';
+  }
+}
+function clearPin(msg,cls){
+  pinInput.value='';
+  msgEl.textContent=msg||'';
+  msgEl.className='pin-msg '+(cls||'');
+  paint();
+  pinInput.focus();
+}
+pinInput.addEventListener('input',function(){
+  var v=pinInput.value.replace(/\D/g,'').slice(0,PIN_LEN);
+  pinInput.value=v;
+  msgEl.textContent='';
+  msgEl.className='pin-msg';
+  paint();
+  if(v.length===PIN_LEN){
+    if(v===PIN){
+      msgEl.textContent='bener banget! 💖';
+      msgEl.className='pin-msg ok';
+      burstConfetti();
+      setTimeout(function(){
+        pin.classList.add('hidden');
+        enterMain();
+      },900);
+    }else{
+      msgEl.textContent='masa salah sih sayang 😌';
+      msgEl.className='pin-msg error';
+      dotsBox.style.animation='none';
+      void dotsBox.offsetWidth;
+      dotsBox.style.animation='shake .5s ease';
+      setTimeout(function(){dotsBox.style.animation='';},600);
+      setTimeout(function(){clearPin('', '');},800);
+    }
+  }
+});
+document.getElementById('btn-clear').addEventListener('click',function(){clearPin('','');});
+
+/* --- typing effect (ala happy-birthday typed) --- */
+var typedEl=document.getElementById('typed');
+var typedLines=[
+  'Happy Birthday '+NAME+' 🎉',
+  'Semoga semua doamu terkabul 🌷',
+  'Filled with joy and happiness 💫',
+  'I love you, sayang ❤️'
+];
+var li=0,ci=0,del=false;
+(function typeTick(){
+  var cur=typedLines[li];
+  if(!del) ci++;
+  else ci--;
+  typedEl.textContent=cur.slice(0,ci);
+  var rate=del?28:85;
+  if(!del&&ci===cur.length){del=true;rate=1500;}
+  else if(del&&ci===0){del=false;li=(li+1)%typedLines.length;rate=500;}
+  setTimeout(typeTick,rate);
+})();
+
+/* --- age counter (ala TestingBirthday) --- */
+var ageEl=document.getElementById('age-counter');
+ageEl.textContent='udah 21 yaaaaaaa, panjang umur & sehat selalu sayang 🌸';
+
+/* --- music --- */
+var playing=false;
+var musicBtn=document.getElementById('music-btn');
+function tryPlay(){
+  song.muted=false;
+  var p=song.play();
+  if(p){p.then(function(){playing=true;musicBtn.textContent='🔊';}).catch(function(){playing=false;musicBtn.textContent='🔇';});}
+}
+musicBtn.addEventListener('click',function(){
+  if(playing){song.pause();playing=false;musicBtn.textContent='🔇';}
+  else tryPlay();
+});
+document.addEventListener('touchstart',function(){ if(main.classList.contains('show')) tryPlay(); },{once:false,passive:true});
+
+/* --- enter main stage --- */
+function enterMain(){
+  document.body.classList.remove('locked');
+  main.classList.add('show');
+  window.scrollTo(0,0);
+  tryPlay();
+  burstConfetti(true);
+}
+
+/* --- confetti canvas (ribbon + papers, ala happy-birthday) --- */
+(function(){
+  var c=document.getElementById('confetti-canvas'),ctx=c.getContext('2d');
+  var W,H,parts=[],running=false;
+  var COLS=[['#ff9db8','#ff5e93'],['#ffd200','#b06c00'],['#2ecc71','#0f8f5f'],['#6ec6ff','#2f7fd6'],['#c98bff','#7c3fd8']];
+  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
+  addEventListener('resize',resize);resize();
+  function Paper(){
+    this.x=Math.random()*W;this.y=-20-Math.random()*H;
+    this.r=Math.random()*Math.PI*2;this.s=.06;
+    this.vy=2+Math.random()*2.4;this.vx=(Math.random()-.5)*1.6;
+    this.c=COLS[(Math.random()*COLS.length)|0];
+    this.z=this.c[0];this.b=this.c[1];this.size=6+Math.random()*6;
+    this.t=Math.random()*10;this.os=.8+Math.random()*1.2;
+  }
+  Paper.prototype.draw=function(){
+    ctx.save();ctx.translate(this.x,this.y);ctx.rotate(this.r);
+    ctx.fillStyle = Math.cos(this.t*this.s)>0 ? this.z : this.b;
+    ctx.fillRect(-this.size/2,-this.size/2,this.size,this.size*0.7);
+    ctx.restore();
+  };
+  Paper.prototype.upd=function(){
+    this.x+=this.vx+Math.cos(this.t*this.os)*0.8;
+    this.y+=this.vy;this.t+=0.03;this.r+=this.s;
+    if(this.y>H+20){this.y=-20;this.x=Math.random()*W;}
+  };
+  function burst(){
+    for(var i=0;i<140;i++) parts.push(new Paper());
+    if(!running){running=true;run();}
+  }
+  function run(){
+    ctx.clearRect(0,0,W,H);
+    parts.forEach(function(p){p.upd();p.draw();});
+    requestAnimationFrame(run);
+  }
+  window.burstConfetti=function(force){
+    if(force){ parts=[]; }
+    burst();
+  };
+})();
+
+/* --- image fallback: show cute placeholder when foto belum ada --- */
+function imgFallback(img){
+  if(img.dataset.ph){return;}
+  img.dataset.ph='1';
+  var ph=document.createElement('div');
+  ph.className='ph-picture';
+  var emo=img.getAttribute('data-emoji')||'📸';
+  ph.innerHTML='<span>'+emo+'</span><small>siapkan foto di sini</small>';
+  img.parentNode.appendChild(ph);
+  img.style.display='none';
+}
+
+/* --- scroll reveal --- */
+(function(){
+  var els=document.querySelectorAll('.reveal,.story-sec');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        e.target.querySelectorAll('.reveal').forEach(function(r){r.classList.add('visible');});
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.15});
+  els.forEach(function(el){io.observe(el);});
+})();
+
+/* --- hall of fame scrollers --- */
+(function(){
+  var sc=document.getElementById('hof-scroller');
+  document.getElementById('hof-left').addEventListener('click',function(){sc.scrollBy({left:-420,behavior:'smooth'});});
+  document.getElementById('hof-right').addEventListener('click',function(){sc.scrollBy({left:420,behavior:'smooth'});});
+})();
+
+applyName();
+</script>
+</body>
+</html>
